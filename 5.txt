@@ -1,0 +1,56 @@
+USE mydb;
+
+CREATE TABLE student (
+student_id INT PRIMARY KEY,
+name VARCHAR(20),
+major VARCHAR(20)
+);
+
+DESCRIBE student;
+
+INSERT INTO student VALUES(1, 'Jack', 'Biology');
+INSERT INTO student VALUES(2, 'Kate', 'Sociology');
+INSERT INTO student VALUES(3, 'Claire', 'Chemistry');
+INSERT INTO student VALUES(4, 'Jack', 'Biology');
+INSERT INTO student VALUES(5, 'Mike', 'Computer Science');
+
+SELECT * FROM student;
+
+UPDATE student -- sa loob ng student table
+SET major = 'Bio' -- sa loob ng major, papalitan mo ng 'Bio'
+WHERE major = 'Biology'; -- yung may word na 'Biology'
+
+UPDATE student -- sa loob ng student table
+SET major = 'Comp Sci' -- sa loob ng major, papalitan mo ng 'Comp Sci'
+WHERE major = 'Computer Science'; -- yung may word na 'Computer Computer Science'
+
+-- pwede rin to
+UPDATE student 
+SET major = 'Comp Sci' 
+WHERE student_id = 4; 
+
+-- pwede rin to
+UPDATE student 
+SET major = 'Biochemistry' 
+WHERE major = 'Bio' OR major = 'Chemistry';
+
+UPDATE student 
+SET name = 'Tom', major = 'undecided'
+WHERE student_id = 1;
+
+UPDATE student 
+SET major = 'undecided';
+
+DELETE FROM student -- pag delete ng row
+WHERE student_id = 5; -- pag delete ng row
+
+DELETE FROM student -- pag delete ng row
+WHERE name = 'Tom' AND major = 'undecided'; -- pag delete ng row
+
+DELETE FROM student -- dedelete LAMAN ng table ONLY
+
+
+
+DROP TABLE student;
+
+

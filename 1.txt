@@ -1,0 +1,23 @@
+USE mydb;
+
+CREATE TABLE student (
+student_id INT PRIMARY KEY,
+name VARCHAR(20),
+major VARCHAR(20)
+);
+
+DESCRIBE student; -- display yung table
+DROP TABLE student; -- delete yung table
+ALTER TABLE student ADD gpa DECIMAL(3, 2); -- may babaguhin sa table, this time mag add ng new column
+ALTER TABLE student DROP COLUMN gpa; -- delete yung column na gpa
+INSERT INTO student VALUES(1, 'Jack', 'Biology'); -- pag insert ng values sa table
+
+SELECT * FROM student; -- display ng row
+
+INSERT INTO student VALUES(2, 'Kate', 'Sociology');
+INSERT INTO student (student_id, name) VALUES(3, 'Claire'); -- pag insert ng data sa specific column only
+-- INSERT INTO student (student_id, name) VALUES(3, 'Claire'); error ito dahil nagamit mo na yung primary key na 3
+INSERT INTO student (student_id, name) VALUES(4, 'Claire');
+
+DELETE FROM student WHERE student_id = 3; -- magdelete ng row
+

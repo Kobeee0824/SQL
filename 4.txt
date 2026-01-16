@@ -1,0 +1,16 @@
+USE mydb;
+
+CREATE TABLE student (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+name VARCHAR(20) NOT NULL, 
+major VARCHAR(20) DEFAULT 'undecided' 
+);
+
+DESCRIBE student;
+INSERT INTO student(name, major) VALUES('Jack', 'Biology'); -- kaya wala ng student_id kasi naka auto_increment ka na sa table
+INSERT INTO student(name, major) VALUES('Kate', 'Sociology'); 
+
+SELECT * FROM student;
+
+DROP TABLE student;
+

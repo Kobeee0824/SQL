@@ -1,0 +1,17 @@
+USE mydb;
+
+CREATE TABLE student (
+student_id INT PRIMARY KEY,
+name VARCHAR(20) NOT NULL, -- Required field
+major VARCHAR(20) DEFAULT 'undecided' -- kapag di nag-input
+);
+
+DESCRIBE student;
+INSERT INTO student(student_id, name) VALUES(1, 'Jack'); -- kahit walang value yung major, madidisplay undecided kasi nakalagay sa taas DEFAULT undecided
+INSERT INTO student VALUES(2, 'Kate', 'Sociology');
+INSERT INTO student VALUES(3, 'NULL', 'Chemistry'); 
+INSERT INTO student VALUES(4, 'Jack', 'Biology'); 
+INSERT INTO student VALUES(5, 'Mike', 'Comp. Sci');
+
+DROP TABLE student;
+

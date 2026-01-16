@@ -1,0 +1,21 @@
+USE mydb;
+
+CREATE TABLE student (
+student_id INT PRIMARY KEY,
+name VARCHAR(20) NOT NULL, -- Required field
+major VARCHAR(20) UNIQUE -- major field has to be unique in each row
+);
+
+DESCRIBE student;
+INSERT INTO student VALUES(1, 'Jack', 'Biology');
+INSERT INTO student VALUES(2, 'Kate', 'Sociology');
+INSERT INTO student VALUES(3, 'NULL', 'Chemistry'); -- bawal null dahil nakalagay sa table NOT NULL
+INSERT INTO student VALUES(4, 'Jack', 'Biology'); -- bawal duplicate dahil nakalagay sa table unique ang major
+INSERT INTO student VALUES(5, 'Mike', 'Comp. Sci');
+
+SELECT * FROM student WHERE student_id = 3;
+DELETE FROM student WHERE student_id = 3; -- magdelete ng row
+SELECT * FROM student;
+ALTER TABLE student
+
+DROP TABLE student;
